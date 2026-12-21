@@ -27,7 +27,7 @@ const isNumberArray = (value: unknown): value is number[] =>
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
-export async function fetchTopStories(): Promise<number[]> {
+export async function fetchSuperTopStories(): Promise<number[]> {
   const response = await fetch(`${HN_API_BASE}/topstories.json`);
 
   if (!response.ok) {
