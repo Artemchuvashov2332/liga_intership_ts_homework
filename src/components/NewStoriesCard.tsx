@@ -1,0 +1,36 @@
+import { useEffect, useState } from "react";
+import { fetchNewStories } from "../api/hackerNews";
+import { ApiCard } from "./ApiCard";
+
+export function NewStoriesCard() {
+  const [data, setData] = useState<number[]>();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setIsLoading(true);
+
+        const result = await fetchNewStories();
+
+        setData(result);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    load();
+  }, []);
+
+  return (
+    <ApiCard
+      endpoint="/newstories.json"
+      data={data}
+      isLoading={isLoading}
+      error={error}
+    />
+  );
+}
