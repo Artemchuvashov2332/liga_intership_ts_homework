@@ -33,13 +33,13 @@ npm run preview  # предпросмотр production-сборки
 
 Одна функция — один запрос к одному эндпоинту:
 
-| Функция | Эндпоинт | Тип ответа |
-| --- | --- | --- |
-| `fetchTopStories()` | `GET /topstories.json` | `number[]` — ID лучших историй |
-| `fetchNewStories()` | `GET /newstories.json` | `number[]` — ID свежих историй |
-| `fetchItem(id)` | `GET /item/{id}.json` | `HNItem \| null` |
-| `fetchUser(id)` | `GET /user/{id}.json` | `HNUser \| null` |
-| `fetchMaxItem()` | `GET /maxitem.json` | `number` — максимальный ID элемента |
+| Функция             | Эндпоинт               | Тип ответа                          |
+| ------------------- | ---------------------- | ----------------------------------- |
+| `fetchTopStories()` | `GET /topstories.json` | `number[]` — ID лучших историй      |
+| `fetchNewStories()` | `GET /newstories.json` | `number[]` — ID свежих историй      |
+| `fetchItem(id)`     | `GET /item/{id}.json`  | `HNItem \| null`                    |
+| `fetchUser(id)`     | `GET /user/{id}.json`  | `HNUser \| null`                    |
+| `fetchMaxItem()`    | `GET /maxitem.json`    | `number` — максимальный ID элемента |
 
 Базовый URL: `https://hacker-news.firebaseio.com/v0`
 
@@ -105,10 +105,8 @@ npm run preview  # предпросмотр production-сборки
 2. Коммитьте изменения небольшими порциями в стиле
    [Conventional Commits](https://www.conventionalcommits.org/ru/):
    ```bash
-   git add src/api/hackerNews.ts
-   git commit -m "feat(api): implement HN fetch functions"
+   gire`, `test`.
    ```
-   Примеры типов коммитов: `feat`, `fix`, `docs`, `refactor`, `chore`, `test`.
 3. Отправьте ветку в удалённый репозиторий:
    ```bash
    git push -u origin feature/hn-api
