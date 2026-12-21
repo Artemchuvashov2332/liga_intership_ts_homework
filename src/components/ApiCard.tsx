@@ -16,14 +16,6 @@ const ApiCardResponseContent = ({ data, isLoading, error }: ApiCardProps) => {
     return <p className="api-card__loading">Загрузка…</p>;
   }
 
-  if (error) {
-    return (
-      <pre className="api-card__response api-card__response--error">
-        {error}
-      </pre>
-    );
-  }
-
   return (
     <pre className="api-card__response">{JSON.stringify(data, null, 2)}</pre>
   );
