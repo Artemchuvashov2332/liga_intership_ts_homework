@@ -1,66 +1,59 @@
-/**
- * Hacker News API — https://github.com/HackerNews/API
- *
- * ДОМАШНЕЕ ЗАДАНИЕ
- * -----------------
- * Ниже — 5 самых нужных эндпоинтов и заготовки функций:
- * одна функция = один запрос к одному эндпоинту.
- * Реализуйте функции через `fetch` и типизируйте параметры передаваемые функции и ответы.
- *
- * Подсказки:
- *  - Базовый URL: https://hacker-news.firebaseio.com/v0
- *  - Если `response.ok === false` — выбросьте ошибку со статусом ответа.
- *  - `response.json()` возвращает `any` — приведите результат к нужному типу.
- *  - Для несуществующего item/user API возвращает `null` — это не ошибка.
- *
- * Компоненты карточек (`src/components/*Card.tsx`) уже вызывают все пять
- * функций и передают ответ или ошибку в общую карточку `ApiCard`. Пока
- * функции не реализованы, вместо ответа выводится текст ошибки.
- */
+import { isHNItem, isHNUser, isNumberArray, type HNItem, type HNUser } from "./hackerNews.types"
+export type { HNItem, HNUser } from "./hackerNews.types"
 
-export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
+export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0"
 
-/**
- * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
- * Ответ API: number[].
- */
+export async function requestJson(url: string, init?: RequestInit): Promise<unknown> {
+  let response = await fetch(url, init)
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}. Reason: ${response.statusText  || "Unknown error"}`)
+  }
+  return await response.json();
+}
+
+// Ответ от апи проверяется с помощью тайпгардов
+// По-хорошему взять zod, но в рамках этой задачи можно использовать тайпгарды
+// Без проверки мы не гарантируем тип ответа
 export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+  const data = await requestJson(`${HN_API_BASE}/topstories.json`)
+  if (!isNumberArray(data)) {
+    throw new Error("Invalid response format for topstories")
+  }
+  return data
 }
 
-/**
- * TODO №2. GET /newstories.json — ID свежих историй.
- * Ответ API: number[].
- */
+
 export async function fetchNewStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchNewStories в src/api/hackerNews.ts");
+  const data = await requestJson(`${HN_API_BASE}/newstories.json`)
+  if (!isNumberArray(data)) {
+    throw new Error("Invalid response format for newstories")
+  }
+  return data
 }
 
-/**
- * TODO №3. GET /item/{id}.json — элемент по ID.
- * Для несуществующего ID API возвращает `null`.
- */
-export async function fetchItem(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchItem (${id}) в src/api/hackerNews.ts`);
+
+export async function fetchItem(id: number): Promise<HNItem | null> {
+  const data = await requestJson(`${HN_API_BASE}/item/${id}.json`)
+  if (data !== null && !isHNItem(data)) {
+    throw new Error(`Invalid response format for item with id ${id}`)
+  }
+  return data
 }
 
-/**
- * TODO №4. GET /user/{id}.json — профиль пользователя.
- * Для несуществующего пользователя API возвращает `null`.
- */
-export async function fetchUser(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchUser (${id}) в src/api/hackerNews.ts`);
+
+export async function fetchUser(id: string): Promise<HNUser | null> {
+  const data = await requestJson(`${HN_API_BASE}/user/${id}.json`)
+  if (data !== null && !isHNUser(data)) {
+    throw new Error(`Invalid response format for user with id ${id}`)
+  }
+  return data
 }
 
-/**
- * TODO №5. GET /maxitem.json — максимальный ID элемента.
- * Ответ API: number.
- */
+
 export async function fetchMaxItem() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchMaxItem в src/api/hackerNews.ts");
+  const data = await requestJson(`${HN_API_BASE}/maxitem.json`)
+  if (typeof data === "number") {
+    return data;
+  }
+  throw new Error(`Invalid response format for max item`)
 }
