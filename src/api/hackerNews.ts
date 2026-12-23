@@ -19,7 +19,23 @@
  */
 
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
-
+export type HNItem = {
+  id: number;
+  type: 'story' | 'comment' | 'job' | 'poll' | 'pollopt';
+  by?: string;
+  time?: number;
+  title?: string;
+  text?: string;
+  url?: string;
+  score?: number;
+  kids?: number[];
+  descendants?: number;
+  parent?: number;
+  parts?: number[];
+  poll?: number;
+  deleted?: boolean;
+  dead?: boolean;
+};
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
@@ -27,8 +43,33 @@ export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 const isNumberArray = (value:unknown):value is number[]=>
   Array.isArray(value) && value.every((item)=>typeof item ==="number");
 
+const isItem = (value:unknown):value is HNItem=>{
+  if(typeof value !== "object" || value === null){
+    return false;
+  }
+  return (
+    "id" in value && typeof value.id === "number" &&
+    "type" in value && typeof value.type === "string" &&
+    ["story", "comment", "job", "poll", "pollopt"].includes(value.type) &&
 
+    (!("title" in value) || typeof value.title === "string") &&
+    (!("text" in value) || typeof value.text === "string") &&
+    (!("by" in value) || typeof value.by === "string") &&
+    (!("url" in value) || typeof value.url === "string") &&
 
+    (!("time" in value) || typeof value.time === "number") &&
+    (!("score" in value) || typeof value.score === "number") &&
+    (!("descendants" in value) || typeof value.descendants === "number") &&
+    (!("parent" in value) || typeof value.parent === "number") &&
+    (!("poll" in value) || typeof value.poll === "number") &&
+
+    (!("kids" in value) || isNumberArray(value.kids)) &&
+    (!("parts" in value) || isNumberArray(value.parts)) &&
+
+    (!("deleted" in value) || typeof value.deleted === "boolean") &&
+    (!("dead" in value) || typeof value.dead === "boolean")
+  );
+}
 export async function fetchTopStories():Promise<number[]> {
   const response = await fetch(`${HN_API_BASE}/topstories.json`);
 
@@ -37,6 +78,8 @@ export async function fetchTopStories():Promise<number[]> {
   }
 
   const parsedResponse = await response.json()
+
+  
 
   if (!isNumberArray(parsedResponse)){
     throw new Error('Некоректный тип ответа')
@@ -66,13 +109,30 @@ export async function fetchNewStories() {
   return parsedResponse;
 }
 
+
+
 /**
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchItem (${id}) в src/api/hackerNews.ts`);
+export async function fetchItem(id: number): Promise<HNItem | null>{
+
+  const response = await fetch(`${HN_API_BASE}/item/${id}.json`);
+  if (!response.ok){
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json()
+
+  if (parsedResponse === null) {
+    return null; 
+  }
+
+  if (!isItem(parsedResponse)){
+    throw new Error('Некоректный тип ответа')
+  }
+
+  return parsedResponse;
 }
 
 /**
