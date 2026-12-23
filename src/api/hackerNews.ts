@@ -28,10 +28,6 @@ export type HNUser = {
   id: string;
 };
 
-/**
- * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
- * Ответ API: number[].
- */
 export async function fetchTopStories(): Promise<number[]> {
   const resPromise = fetch(`${HN_API_BASE}/topstories.json`);
 
@@ -47,10 +43,6 @@ export async function fetchTopStories(): Promise<number[]> {
     });
 }
 
-/**
- * TODO №2. GET /newstories.json — ID свежих историй.
- * Ответ API: number[].
- */
 export async function fetchNewStories(): Promise<number[]> {
   const resPromise = fetch(`${HN_API_BASE}/newstories.json`);
 
@@ -66,10 +58,6 @@ export async function fetchNewStories(): Promise<number[]> {
     });
 }
 
-/**
- * TODO №3. GET /item/{id}.json — элемент по ID.
- * Для несуществующего ID API возвращает `null`.
- */
 export async function fetchItem(id: number): Promise<HNItem | null> {
   const resPromise = fetch(`${HN_API_BASE}/item/${id}.json`);
 
@@ -85,10 +73,6 @@ export async function fetchItem(id: number): Promise<HNItem | null> {
     });
 }
 
-/**
- * TODO №4. GET /user/{id}.json — профиль пользователя.
- * Для несуществующего пользователя API возвращает `null`.
- */
 export async function fetchUser(id: string): Promise<HNUser | null> {
   const resPromise = fetch(`${HN_API_BASE}/user/${id}.json`);
 
@@ -104,10 +88,6 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
     });
 }
 
-/**
- * TODO №5. GET /maxitem.json — максимальный ID элемента.
- * Ответ API: number.
- */
 export async function fetchMaxItem(): Promise<number> {
   const resPromise = fetch(`${HN_API_BASE}/maxitem.json`);
 
