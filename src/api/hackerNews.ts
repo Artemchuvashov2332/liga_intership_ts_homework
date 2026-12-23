@@ -122,3 +122,63 @@ export async function fetchMaxItem(): Promise<number> {
       return res as number;
     });
 }
+
+export async function fetchBestStories(): Promise<number[]> {
+  const resPromise = fetch(`${HN_API_BASE}/beststories.json`);
+
+  return resPromise
+    .then((res) => {
+      if (res.ok) {
+        return res.json();
+      } else throw new Error(`HTTP ERROR: ${res.status} (${res.statusText})`);
+    })
+    .then((res) => {
+      console.log(res);
+      return res as number[];
+    });
+}
+
+export async function fetchAskStories(): Promise<number[]> {
+  const resPromise = fetch(`${HN_API_BASE}/askstories.json`);
+
+  return resPromise
+    .then((res) => {
+      if (res.ok) {
+        return res.json();
+      } else throw new Error(`HTTP ERROR: ${res.status} (${res.statusText})`);
+    })
+    .then((res) => {
+      console.log(res);
+      return res as number[];
+    });
+}
+
+export async function fetchShowStories(): Promise<number[]> {
+  const resPromise = fetch(`${HN_API_BASE}/showstories.json`);
+
+  return resPromise
+    .then((res) => {
+      if (res.ok) {
+        return res.json();
+      } else throw new Error(`HTTP ERROR: ${res.status} (${res.statusText})`);
+    })
+    .then((res) => {
+      console.log(res);
+      return res as number[];
+    });
+}
+
+export async function fetchJobStories(): Promise<number[]> {
+  const resPromise = fetch(`${HN_API_BASE}/jobstories.json`);
+
+  return resPromise
+    .then((res) => {
+      if (res.ok) {
+        return res.json();
+      } else throw new Error(`HTTP ERROR: ${res.status} (${res.statusText})`);
+    })
+    .then((res) => {
+      console.log(res);
+      return res as number[];
+    });
+}
