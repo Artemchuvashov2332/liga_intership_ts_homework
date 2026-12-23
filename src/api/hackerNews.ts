@@ -36,6 +36,16 @@ export type HNItem = {
   deleted?: boolean;
   dead?: boolean;
 };
+
+export type HNUser = {
+  id: string;
+  created: number;
+  karma: number;
+  about?: string;
+  submitted?: number[];
+
+}
+
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
@@ -68,6 +78,20 @@ const isItem = (value:unknown):value is HNItem=>{
 
     (!("deleted" in value) || typeof value.deleted === "boolean") &&
     (!("dead" in value) || typeof value.dead === "boolean")
+  );
+}
+
+const isUser = (value:unknown):value is HNUser =>{
+  if(typeof value !== "object" || value === null){
+    return false;
+  }
+
+  return (
+    "id" in value && typeof value.id === "string" &&
+    "created" in value && typeof value.created === "number" &&
+    "karma" in value && typeof value.karma === "number" &&
+    (!("about" in value) || typeof value.about === "string")&&
+    (!("submitted" in value) || isNumberArray(value.submitted))
   );
 }
 export async function fetchTopStories():Promise<number[]> {
@@ -139,9 +163,23 @@ export async function fetchItem(id: number): Promise<HNItem | null>{
  * TODO №4. GET /user/{id}.json — профиль пользователя.
  * Для несуществующего пользователя API возвращает `null`.
  */
-export async function fetchUser(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchUser (${id}) в src/api/hackerNews.ts`);
+export async function fetchUser(id: string): Promise<HNUser | null> {
+  const response = await fetch(`${HN_API_BASE}/user/${id}.json`);
+  if (!response.ok){
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json()
+
+  if (parsedResponse === null) {
+    return null; 
+  }
+
+  if (!isUser(parsedResponse)){
+    throw new Error('Некоректный тип ответа')
+  }
+
+  return parsedResponse;
 }
 
 /**
