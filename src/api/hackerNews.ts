@@ -21,11 +21,12 @@
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
 export type HNItem = {
-  id: number,
+  id: number;
+  kids?: number[];
 };
 export type HNUser = {
-  id: string
-}
+  id: string;
+};
 
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
@@ -43,7 +44,7 @@ export async function fetchTopStories(): Promise<number[]> {
     .then((res) => {
       console.log(res);
       return res as number[];
-    })
+    });
 }
 
 /**
@@ -62,7 +63,7 @@ export async function fetchNewStories(): Promise<number[]> {
     .then((res) => {
       console.log(res);
       return res as number[];
-    })
+    });
 }
 
 /**
@@ -81,7 +82,7 @@ export async function fetchItem(id: number): Promise<HNItem | null> {
     .then((res) => {
       console.log(res);
       return res as HNItem | null;
-    })
+    });
 }
 
 /**
@@ -100,7 +101,7 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
     .then((res) => {
       console.log(res);
       return res as HNUser | null;
-    })
+    });
 }
 
 /**
@@ -119,5 +120,5 @@ export async function fetchMaxItem(): Promise<number> {
     .then((res) => {
       console.log(res);
       return res as number;
-    })
+    });
 }
