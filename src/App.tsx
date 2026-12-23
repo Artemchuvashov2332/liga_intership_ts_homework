@@ -6,6 +6,7 @@ import { UserCard } from './components/UserCard'
 import { BestStoriesCard } from './components/BestStories'
 import { AskStoriesCard } from './components/AskStoriesCard'
 import { ShowStoriesCard } from './components/ShowStoriesCard'
+import { JobStoriesCard } from './components/JobStoriesCard'
 import './App.css'
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <BestStoriesCard />
       <AskStoriesCard />
       <ShowStoriesCard />
+      <JobStoriesCard />
     </main>
   )
 }

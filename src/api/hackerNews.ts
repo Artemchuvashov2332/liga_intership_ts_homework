@@ -248,3 +248,20 @@ export async function fetchShowStories() {
 
   return parsedResponse;
 }
+
+
+export async function fetchJobStories() {
+  const response = await fetch(`${HN_API_BASE}/jobstories.json`);
+
+  if (!response.ok){
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json()
+
+  if (!isNumberArray(parsedResponse)){
+    throw new Error('Некоректный тип ответа')
+  }
+
+  return parsedResponse;
+}
