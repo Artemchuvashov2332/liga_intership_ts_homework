@@ -7,6 +7,7 @@ import { BestStoriesCard } from './components/BestStories'
 import { AskStoriesCard } from './components/AskStoriesCard'
 import { ShowStoriesCard } from './components/ShowStoriesCard'
 import { JobStoriesCard } from './components/JobStoriesCard'
+import { TopStoriesIdCard } from './components/TopStoriesId'
 import './App.css'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
       <AskStoriesCard />
       <ShowStoriesCard />
       <JobStoriesCard />
+      <TopStoriesIdCard />
     </main>
   )
 }

@@ -113,6 +113,17 @@ export async function fetchTopStories():Promise<number[]> {
   
 }
 
+export async function fetchTopStoriesId(): Promise<HNItem|null>{
+  const ids = await fetchTopStories();
+  const id = ids[0];
+
+  if(id === undefined){
+    return null;
+  }
+
+  return fetchItem(id);
+}
+
 /**
  * TODO №2. GET /newstories.json — ID свежих историй.
  * Ответ API: number[].
