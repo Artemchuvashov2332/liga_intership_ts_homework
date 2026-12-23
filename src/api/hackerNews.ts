@@ -24,9 +24,24 @@ export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
-export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+const isNumberArray = (value:unknown):value is number[]=>
+  Array.isArray(value) && value.every((item)=>typeof item ==="number");
+
+export async function fetchTopStories():Promise<number[]> {
+  const response = await fetch(`${HN_API_BASE}/topstories.json`);
+
+  if (!response.ok){
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json()
+
+  if (!isNumberArray(parsedResponse)){
+    throw new Error('Некоректный тип ответа')
+  }
+
+  return parsedResponse;
+  
 }
 
 /**
