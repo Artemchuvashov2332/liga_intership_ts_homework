@@ -233,3 +233,18 @@ export async function fetchAskStories() {
 
   return parsedResponse;
 }
+export async function fetchShowStories() {
+  const response = await fetch(`${HN_API_BASE}/showstories.json`);
+
+  if (!response.ok){
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json()
+
+  if (!isNumberArray(parsedResponse)){
+    throw new Error('Некоректный тип ответа')
+  }
+
+  return parsedResponse;
+}

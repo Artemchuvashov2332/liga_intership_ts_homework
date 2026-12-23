@@ -5,6 +5,7 @@ import { TopStoriesCard } from './components/TopStoriesCard'
 import { UserCard } from './components/UserCard'
 import { BestStoriesCard } from './components/BestStories'
 import { AskStoriesCard } from './components/AskStoriesCard'
+import { ShowStoriesCard } from './components/ShowStoriesCard'
 import './App.css'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <MaxItemCard />
       <BestStoriesCard />
       <AskStoriesCard />
+      <ShowStoriesCard />
     </main>
   )
 }
