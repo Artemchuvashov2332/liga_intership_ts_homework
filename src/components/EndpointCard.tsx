@@ -1,9 +1,18 @@
 import { useEffect, useState } from "react";
-import { fetchNewStories } from "../api/hackerNews";
 import { ApiCard } from "./ApiCard";
 
-export function NewStoriesCard() {
-  const [data, setData] = useState<number[]>();
+interface EndpointCardProps<T> {
+  title?: string;
+  endpoint: string | ((data: T | undefined) => string);
+  fetcher: () => Promise<T>;
+}
+
+export function EndpointCard<T>({
+  title,
+  endpoint,
+  fetcher,
+}: EndpointCardProps<T>) {
+  const [data, setData] = useState<T>();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string>();
 
@@ -12,7 +21,7 @@ export function NewStoriesCard() {
       try {
         setIsLoading(true);
 
-        const result = await fetchNewStories();
+        const result = await fetcher();
 
         setData(result);
       } catch (err: unknown) {
@@ -23,11 +32,15 @@ export function NewStoriesCard() {
     };
 
     load();
-  }, []);
+  }, [fetcher]);
+
+  const resolvedEndpoint =
+    typeof endpoint === "function" ? endpoint(data) : endpoint;
 
   return (
     <ApiCard
-      endpoint="/newstories.json"
+      title={title}
+      endpoint={resolvedEndpoint}
       data={data}
       isLoading={isLoading}
       error={error}
