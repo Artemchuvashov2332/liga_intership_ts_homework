@@ -20,6 +20,34 @@
 
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
+export type HNItemType = "job" | "story" | "comment" | "poll" | "pollopt";
+
+export interface HNItem {
+  id: number;
+  deleted?: boolean;
+  type?: HNItemType;
+  by?: string;
+  time?: number;
+  text?: string;
+  dead?: boolean;
+  parent?: number;
+  poll?: number;
+  kids?: number[];
+  url?: string;
+  score?: number;
+  title?: string;
+  parts?: number[];
+  descendants?: number;
+}
+
+export interface HNUser {
+  id: string;
+  created: number;
+  karma: number;
+  about?: string;
+  submitted?: number[];
+}
+
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
