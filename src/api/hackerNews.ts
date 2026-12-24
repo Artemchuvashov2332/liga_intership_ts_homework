@@ -48,22 +48,24 @@ export interface HNUser {
   submitted?: number[];
 }
 
-/**
- * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
- * Ответ API: number[].
- */
-export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+async function fetchJson<T>(endpoint: string): Promise<T> {
+  const response = await fetch(`${HN_API_BASE}${endpoint}`);
+
+  if (!response.ok) {
+    throw new Error(
+      `HTTP ${response.status} ${response.statusText} (${endpoint})`,
+    );
+  }
+
+  return (await response.json()) as T;
 }
 
-/**
- * TODO №2. GET /newstories.json — ID свежих историй.
- * Ответ API: number[].
- */
-export async function fetchNewStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchNewStories в src/api/hackerNews.ts");
+export function fetchTopStories(): Promise<number[]> {
+  return fetchJson<number[]>("/topstories.json");
+}
+
+export function fetchNewStories(): Promise<number[]> {
+  return fetchJson<number[]>("/newstories.json");
 }
 
 /**
