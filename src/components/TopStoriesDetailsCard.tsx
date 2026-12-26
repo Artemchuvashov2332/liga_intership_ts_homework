@@ -1,9 +1,10 @@
 import {useEffect, useState} from "react";
-import {fetchItem, fetchTopStories, type HNItem} from "../api/hackerNews.ts";
+import {fetchItem, fetchTopStories, type HNCommentTree, type HNItem} from "../api/hackerNews.ts";
 import {ApiCard} from "./ApiCard.tsx";
 
 export function TopStoriesDetailsCard() {
     const [data, setData] = useState<(HNItem | null)>();
+    const [comments, setComments] = useState<HNCommentTree[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string>();
 
