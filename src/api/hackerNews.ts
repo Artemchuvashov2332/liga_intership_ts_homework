@@ -128,3 +128,30 @@ export async function fetchMaxItem(): Promise<number> {
 
     return await response.json() as number;
 }
+
+export const fetchComments = async (
+    story: HNItem
+): Promise<(HNCommentTree | null)[]> => {
+    if (!story.kids?.length) return [];
+
+    const comments = await Promise.all(
+        story.kids.map(id => fetchItem(id))
+    );
+
+    const commentsWithReplies = await Promise.all(
+        comments.map(async comment => {
+            if (!comment) return null;
+
+            const replies = await fetchComments(comment);
+
+            return {
+                ...comment,
+                replies
+            };
+        })
+    );
+
+    return commentsWithReplies.filter(
+        (comment): comment is HNCommentTree => comment !== null
+    );
+};
