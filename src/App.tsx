@@ -17,13 +17,11 @@ import './App.css'
 function App() {
     return (
         <main className="page">
-            {/*<TopStoriesCard/>*/}
             <HNStories
                 endpoint="topstories.json"
                 fetchFunction={fetchTopStories}
             />
             <TopStoriesDetailsCard/>
-            {/*<NewStoriesCard/>*/}
             <HNStories
                 endpoint="newstories.json"
                 fetchFunction={fetchNewStories}
@@ -32,17 +30,15 @@ function App() {
             <ItemCard/>
             <UserCard/>
             <MaxItemCard/>
-            {/*<AskStoriesCard/>*/}
             <HNStories
                 endpoint="askstories.json"
                 fetchFunction={fetchAskStories}
             />
-            {/*<BestStoriesCard/>*/}
             <HNStories
                 endpoint="beststories.json"
                 fetchFunction={fetchBestStories}
             />
-            {/*    <JobStoriesCard/>*/}
+
             <HNStories
                 endpoint="jobstories.json"
                 fetchFunction={fetchJobStories}
@@ -51,7 +47,6 @@ function App() {
                 endpoint="showstories.json"
                 fetchFunction={fetchShowStories}
             />
-            {/*<ShowStoriesCard/>*/}
         </main>
     )
 }
