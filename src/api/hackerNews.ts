@@ -52,44 +52,37 @@ export type HNCommentTree = HNItem & {
     replies: HNCommentTree[];
 };
 
+export type StoriesEndpoint =
+    | 'newstories.json'
+    | 'topstories.json'
+    | 'beststories.json'
+    | 'askstories.json'
+    | 'showstories.json'
+    | 'jobstories.json';
+
 const isNumberArray = (value: unknown): value is number[] => {
     return Array.isArray(value) && value.every((item) => typeof item === "number");
 }
 
-export async function fetchTopStories(): Promise<number[]> {
-
-    const response = await fetch(`${HN_API_BASE}/topstories.json`);
-
+export async function fetchStories(endpoint: StoriesEndpoint): Promise<number[]> {
+    const response = await fetch(`${HN_API_BASE}/${endpoint}`);
     if (!response.ok) {
         throw new Error(`${response.status} ${response.statusText}`);
     }
-
     const parsedResponse = await response.json();
-
     if (!isNumberArray(parsedResponse)) {
         throw new Error('Некорректный тип ответа');
     }
 
     return parsedResponse as number[];
-
 }
 
+export async function fetchTopStories(): Promise<number[]> {
+    return fetchStories('topstories.json')
+}
 
 export async function fetchNewStories(): Promise<number[]> {
-
-    const response = await fetch(`${HN_API_BASE}/newstories.json`);
-
-    if (!response.ok) {
-        throw new Error(`${response.status} ${response.statusText}`);
-    }
-    const parsedResponse = await response.json();
-
-    if (!isNumberArray(parsedResponse)) {
-        throw new Error('Некорректный тип ответа');
-    }
-
-    return parsedResponse as number[];
-
+    return fetchStories('newstories.json')
 }
 
 
@@ -150,8 +143,6 @@ export const fetchComments = async (
             };
         })
     );
-
-    console.log(commentsWithReplies);
 
     return commentsWithReplies.filter(
         (comment): comment is HNCommentTree => comment !== null
