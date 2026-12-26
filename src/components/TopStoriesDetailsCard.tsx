@@ -17,7 +17,6 @@ export function TopStoriesDetailsCard() {
                 if (result.length === 0) {
                     throw new Error('Список историй пуст');
                 }
-
                 const story = await fetchItem(result[0])
 
                 setData(story);

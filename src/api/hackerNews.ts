@@ -48,6 +48,9 @@ export type HNUser = {
     submitted?: number[];
 }
 
+export type HNCommentTree = HNItem & {
+    replies: HNCommentTree[];
+};
 
 const isNumberArray = (value: unknown): value is number[] => {
     return Array.isArray(value) && value.every((item) => typeof item === "number");
