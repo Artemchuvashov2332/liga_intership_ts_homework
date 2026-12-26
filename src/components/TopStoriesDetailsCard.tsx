@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
-import {fetchItem, fetchTopStories, type HNCommentTree, type HNItem} from "../api/hackerNews.ts";
+import {fetchComments, fetchItem, fetchTopStories, type HNCommentTree, type HNItem} from "../api/hackerNews.ts";
 import {ApiCard} from "./ApiCard.tsx";
+import {TopStoriesCommentsCard} from "./TopStoriesCommentsCard.tsx";
 
 export function TopStoriesDetailsCard() {
     const [data, setData] = useState<(HNItem | null)>();
@@ -21,6 +22,12 @@ export function TopStoriesDetailsCard() {
                 const story = await fetchItem(result[0])
 
                 setData(story);
+
+                if (story) {
+                    const comments = await fetchComments(story);
+                    setComments(comments);
+                }
+
             } catch (err: unknown) {
                 setError(err instanceof Error ? err.message : String(err));
             } finally {
@@ -32,11 +39,14 @@ export function TopStoriesDetailsCard() {
     }, []);
 
     return (
-        <ApiCard
-            endpoint="/topstories.json"
-            data={data}
-            isLoading={isLoading}
-            error={error}
-        />
+        <>
+            <ApiCard
+                endpoint="/topstories.json"
+                data={data}
+                isLoading={isLoading}
+                error={error}
+            />
+            <TopStoriesCommentsCard comments={comments}/>
+        </>
     );
 }

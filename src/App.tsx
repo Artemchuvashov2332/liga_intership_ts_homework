@@ -3,8 +3,10 @@ import {MaxItemCard} from './components/MaxItemCard'
 import {NewStoriesCard} from './components/NewStoriesCard'
 import {TopStoriesCard} from './components/TopStoriesCard'
 import {TopStoriesDetailsCard} from "./components/TopStoriesDetailsCard.tsx";
+import {TopStoriesCommentsCard} from "./components/TopStoriesCommentsCard.tsx";
 import {UserCard} from './components/UserCard'
 import './App.css'
+
 
 
 function App() {

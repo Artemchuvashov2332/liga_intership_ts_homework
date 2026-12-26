@@ -131,7 +131,7 @@ export async function fetchMaxItem(): Promise<number> {
 
 export const fetchComments = async (
     story: HNItem
-): Promise<(HNCommentTree | null)[]> => {
+): Promise<(HNCommentTree)[]> => {
     if (!story.kids?.length) return [];
 
     const comments = await Promise.all(
