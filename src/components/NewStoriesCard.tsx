@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { fetchNewStories } from "../api/hackerNews";
+import { fetchNewStories } from "../entities/story/api/storyApi";
 import { ApiCard } from "./ApiCard";
+import type { HNItemId } from "../shared/api/hackerNews.types";
+import { getErrorMessage } from "../shared/api/getErrorMessage";
 
 export function NewStoriesCard() {
-  const [data, setData] = useState<number[]>();
+  const [data, setData] = useState<HNItemId[]>();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -15,8 +17,8 @@ export function NewStoriesCard() {
         const result = await fetchNewStories();
 
         setData(result);
-      } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : String(err));
+      } catch (error) {
+        setError(getErrorMessage(error));
       } finally {
         setIsLoading(false);
       }
