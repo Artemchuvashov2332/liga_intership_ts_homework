@@ -1,8 +1,8 @@
 import {useEffect, useState} from "react";
-import {fetchAsksStories} from "../api/hackerNews";
+import {fetchAskStories} from "../api/hackerNews";
 import {ApiCard} from "./ApiCard";
 
-export function AsksStoriesCard() {
+export function AskStoriesCard() {
     const [data, setData] = useState<number[]>();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string>();
@@ -12,7 +12,7 @@ export function AsksStoriesCard() {
             try {
                 setIsLoading(true);
 
-                const result = await fetchAsksStories();
+                const result = await fetchAskStories();
 
                 setData(result);
             } catch (err: unknown) {

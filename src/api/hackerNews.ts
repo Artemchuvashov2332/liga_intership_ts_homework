@@ -1,23 +1,3 @@
-/**
- * Hacker News API — https://github.com/HackerNews/API
- *
- * ДОМАШНЕЕ ЗАДАНИЕ
- * -----------------
- * Ниже — 5 самых нужных эндпоинтов и заготовки функций:
- * одна функция = один запрос к одному эндпоинту.
- * Реализуйте функции через `fetch` и типизируйте параметры передаваемые функции и ответы.
- *
- * Подсказки:
- *  - Базовый URL: https://hacker-news.firebaseio.com/v0
- *  - Если `response.ok === false` — выбросьте ошибку со статусом ответа.
- *  - `response.json()` возвращает `any` — приведите результат к нужному типу.
- *  - Для несуществующего item/user API возвращает `null` — это не ошибка.
- *
- * Компоненты карточек (`src/components/*Card.tsx`) уже вызывают все пять
- * функций и передают ответ или ошибку в общую карточку `ApiCard`. Пока
- * функции не реализованы, вместо ответа выводится текст ошибки.
- */
-
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
 type HNItemType = "job" | "story" | "comment" | "poll" | "pollopt";
@@ -89,7 +69,7 @@ export async function fetchBestStories(): Promise<number[]> {
     return fetchStories('beststories.json');
 };
 
-export async function fetchAsksStories(): Promise<number[]> {
+export async function fetchAskStories(): Promise<number[]> {
     return fetchStories('askstories.json');
 };
 
