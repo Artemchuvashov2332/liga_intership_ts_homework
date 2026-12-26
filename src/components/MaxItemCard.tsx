@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { fetchMaxItem } from "../api/hackerNews";
+import { fetchMaxItem } from "../entities/item/api/itemApi";
 import { ApiCard } from "./ApiCard";
+import type { HCMaxItem } from "../entities/item/model/item.types";
+import { getErrorMessage } from "../shared/api/getErrorMessage";
 
 export function MaxItemCard() {
-  const [data, setData] = useState<number>();
+  const [data, setData] = useState<HCMaxItem>();
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string>();
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -15,8 +17,8 @@ export function MaxItemCard() {
         const result = await fetchMaxItem();
 
         setData(result);
-      } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : String(err));
+      } catch (error) {
+        setError(getErrorMessage(error));
       } finally {
         setIsLoading(false);
       }

@@ -1,5 +1,3 @@
-import { HN_API_BASE } from "../api/hackerNews";
-
 interface ApiCardProps {
   /** Путь эндпоинта, например `/topstories.json`. */
   endpoint: string;
@@ -8,7 +6,7 @@ interface ApiCardProps {
 
   isLoading?: boolean;
   /** Текст ошибки, если запрос не удался. */
-  error?: string;
+  error?: string | null;
 }
 
 const ApiCardResponseContent = ({ data, isLoading, error }: ApiCardProps) => {
@@ -36,7 +34,7 @@ export function ApiCard({ endpoint, data, isLoading, error }: ApiCardProps) {
       <h2 className="api-card__title">Hacker News API</h2>
       <p className="api-card__endpoint">
         <code>
-          GET {HN_API_BASE}
+          GET
           {endpoint}
         </code>
       </p>
