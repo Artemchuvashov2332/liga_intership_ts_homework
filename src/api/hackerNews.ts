@@ -62,7 +62,7 @@ export type StoriesEndpoint =
 
 const isNumberArray = (value: unknown): value is number[] => {
     return Array.isArray(value) && value.every((item) => typeof item === "number");
-}
+};
 
 export async function fetchStories(endpoint: StoriesEndpoint): Promise<number[]> {
     const response = await fetch(`${HN_API_BASE}/${endpoint}`);
@@ -75,15 +75,33 @@ export async function fetchStories(endpoint: StoriesEndpoint): Promise<number[]>
     }
 
     return parsedResponse as number[];
-}
+};
 
 export async function fetchTopStories(): Promise<number[]> {
-    return fetchStories('topstories.json')
-}
+    return fetchStories('topstories.json');
+};
 
 export async function fetchNewStories(): Promise<number[]> {
-    return fetchStories('newstories.json')
-}
+    return fetchStories('newstories.json');
+};
+
+export async function fetchBestStories(): Promise<number[]> {
+    return fetchStories('beststories.json');
+};
+
+export async function fetchAsksStories(): Promise<number[]> {
+    return fetchStories('askstories.json');
+};
+
+export async function fetchShowStories(): Promise<number[]> {
+    return fetchStories('showstories.json');
+};
+
+export async function fetchJobStories(): Promise<number[]> {
+    return fetchStories('jobstories.json');
+};
+
+
 
 
 export async function fetchItem(id: number): Promise<HNItem | null> {
@@ -96,7 +114,7 @@ export async function fetchItem(id: number): Promise<HNItem | null> {
 
     return await response.json() as HNItem | null;
 
-}
+};
 
 
 export async function fetchUser(id: string): Promise<HNUser | null> {
@@ -108,7 +126,7 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
     }
 
     return await response.json() as HNUser | null;
-}
+};
 
 
 export async function fetchMaxItem(): Promise<number> {
