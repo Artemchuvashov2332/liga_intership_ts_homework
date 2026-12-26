@@ -151,6 +151,8 @@ export const fetchComments = async (
         })
     );
 
+    console.log(commentsWithReplies);
+
     return commentsWithReplies.filter(
         (comment): comment is HNCommentTree => comment !== null
     );

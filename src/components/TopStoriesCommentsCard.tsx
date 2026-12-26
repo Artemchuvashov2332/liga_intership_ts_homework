@@ -1,33 +1,21 @@
 import type {HNCommentTree} from "../api/hackerNews.ts";
+import {CommentItem} from "./CommentItem.tsx";
 
 
 type TopStoriesCommentsCardProps = {
     comments: HNCommentTree[];
 };
 
-export function TopStoriesCommentsCard({comments}: TopStoriesCommentsCardProps) {
+export function TopStoriesCommentsCard({ comments }: TopStoriesCommentsCardProps) {
     return (
         <section>
             <h2>Comments</h2>
-            {comments.map((comment) =>
-                (
-                    <section key={comment.id}>
-                        <div>
-                            {comment.id}
-                            {comment.text}
-                        </div>
-                        {comment.replies.map((reply) =>
-                            (
-                                <>
-                                    <div>
-                                        {reply.id}
-                                        {reply.text}
-                                    </div>
-                                </>
-                            )
-                        )}
-                    </section>
-                ))}
+            {comments.map(comment => (
+                <CommentItem
+                    key={comment.id}
+                    comment={comment}
+                />
+            ))}
         </section>
-    )
+    );
 }
