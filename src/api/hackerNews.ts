@@ -20,13 +20,33 @@
 
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
+class FetchApi {
+  async getRequest(Endpoint:string):Promise<unknown> {
+    try{
+    const response = await fetch(`${HN_API_BASE}`+`/${Endpoint}`);
+    return await response.json();
+
+    } catch(err){
+      throw new Error(`Ошибка запроса к API ${err}`);
+    }
+  }
+}
+
+function isNumberArray(value:unknown): value is number[]{
+  return Array.isArray(value) && value.every((element) => typeof element === "number");
+}
+
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
 export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+  const FetchTopStories = new FetchApi();
+  let topStories = await FetchTopStories.getRequest('topstories.json')
+  if(!isNumberArray(topStories)){
+    throw new Error("Был возвращён неверный тип ответа");
+  }
+  return topStories
 }
 
 /**
