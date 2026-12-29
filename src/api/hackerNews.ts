@@ -54,6 +54,14 @@ export type HNItem = {
   descendants?: number;
 }
 
+export type HNUser ={
+  id: string;
+  created: number;
+  karma: number;
+  about?: string;
+  submitted?: number[];
+}
+
 function isNumberArray(value:unknown): value is number[]{
   return Array.isArray(value) && value.every((element) => typeof element === "number");
 }
@@ -69,6 +77,13 @@ function isHNItem(value:unknown): value is HNItem{
     value.type === "poll" ||
     value.type === "pollopt"
   )
+}
+
+function isHNUser(value:unknown): value is HNUser{
+  return typeof value === "object" && value !== null
+  && 'id' in value && typeof value.id === "string"
+  && 'created' in value && typeof value.created === "number"
+  && 'karma' in value && typeof value.karma === "number"
 }
 
 /**
@@ -101,9 +116,12 @@ export async function fetchNewStories():Promise<number[]>  {
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: any):Promise<HNItem> {
+export async function fetchItem(id: any):Promise<HNItem | null> {
   const FetchItem = new FetchApi();
   let item = await FetchItem.getRequest(`item/${id}.json`,true);
+  if (item === null){
+    return null;
+  }
   if(!isHNItem(item)){
     throw new Error("Был возвращён неверный тип ответа");
   }
@@ -114,16 +132,27 @@ export async function fetchItem(id: any):Promise<HNItem> {
  * TODO №4. GET /user/{id}.json — профиль пользователя.
  * Для несуществующего пользователя API возвращает `null`.
  */
-export async function fetchUser(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchUser (${id}) в src/api/hackerNews.ts`);
+export async function fetchUser(id: any):Promise<HNUser | null> {
+  const FetchUser = new FetchApi();
+  let user = await FetchUser.getRequest(`user/${id}.json`,true);
+  if (user === null){
+    return null;
+  }
+  else if(!isHNUser(user)){
+    throw new Error("Был возвращён неверный тип ответа");
+  }
+  return user
 }
 
 /**
  * TODO №5. GET /maxitem.json — максимальный ID элемента.
  * Ответ API: number.
  */
-export async function fetchMaxItem() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchMaxItem в src/api/hackerNews.ts");
+export async function fetchMaxItem():Promise<number> {
+  const FetchMaxItem = new FetchApi();
+  let maxitem = await FetchMaxItem.getRequest(`maxitem.json`);
+  if(typeof maxitem !== 'number'){
+    throw new Error("Был возвращён неверный тип ответа")
+  }
+  return maxitem;
 }
