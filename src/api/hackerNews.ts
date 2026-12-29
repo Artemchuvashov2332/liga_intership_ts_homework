@@ -21,50 +21,93 @@
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
 class FetchApi {
-  async getRequest(Endpoint:string):Promise<unknown> {
+  async getRequest(endpoint:string, canByNull: boolean = false):Promise<unknown> {
+    // аргумент canByNull добавлен для возврата null у несуществующих item и user
     try{
-    const response = await fetch(`${HN_API_BASE}`+`/${Endpoint}`);
+    const response = await fetch(`${HN_API_BASE}`+`/${endpoint}`);
     return await response.json();
 
     } catch(err){
+      if (canByNull){
+        return null;
+      }
       throw new Error(`Ошибка запроса к API ${err}`);
     }
   }
+}
+
+export type HNItem = {
+  id: number;
+  deleted?: boolean;
+  type: "story" | "comment" | "job" | "poll" | "pollopt";
+  by: string;
+  time?: number;
+  text?: string;
+  dead?: boolean;
+  parent?: number;
+  poll?: number;
+  kids?: number[];
+  url?: string;
+  score?: number;
+  title?: string;
+  parts?: number[];
+  descendants?: number;
 }
 
 function isNumberArray(value:unknown): value is number[]{
   return Array.isArray(value) && value.every((element) => typeof element === "number");
 }
 
+function isHNItem(value:unknown): value is HNItem{
+  return typeof value === "object" && value !== null
+  && 'id' in value && typeof value.id === "number"
+  && 'by' in value && typeof value.by === "string"
+  && 'type' in value 
+  && (value.type === "story" ||
+    value.type === "comment" ||
+    value.type === "job" ||
+    value.type === "poll" ||
+    value.type === "pollopt"
+  )
+}
+
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
-export async function fetchTopStories() {
+export async function fetchTopStories():Promise<number[]> {
   const FetchTopStories = new FetchApi();
-  let topStories = await FetchTopStories.getRequest('topstories.json')
+  let topStories:unknown = await FetchTopStories.getRequest('topstories.json');
   if(!isNumberArray(topStories)){
     throw new Error("Был возвращён неверный тип ответа");
   }
-  return topStories
+  return topStories;
 }
 
 /**
  * TODO №2. GET /newstories.json — ID свежих историй.
  * Ответ API: number[].
  */
-export async function fetchNewStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchNewStories в src/api/hackerNews.ts");
+export async function fetchNewStories():Promise<number[]>  {
+  const FetchNewStories = new FetchApi();
+  let newStories:unknown = await FetchNewStories.getRequest('newstories.json');
+  if(!isNumberArray(newStories)){
+    throw new Error("Был возвращён неверный тип ответа");
+  }
+  return newStories;
 }
 
 /**
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchItem (${id}) в src/api/hackerNews.ts`);
+export async function fetchItem(id: any):Promise<HNItem> {
+  const FetchItem = new FetchApi();
+  let item = await FetchItem.getRequest(`item/${id}.json`,true);
+  if(!isHNItem(item)){
+    throw new Error("Был возвращён неверный тип ответа");
+  }
+  return item
 }
 
 /**
