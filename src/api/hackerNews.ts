@@ -17,6 +17,33 @@
  * функций и передают ответ или ошибку в общую карточку `ApiCard`. Пока
  * функции не реализованы, вместо ответа выводится текст ошибки.
  */
+type HNItem = {
+  id: number;
+  deleted?: boolean;
+  type?: "job" | "story" | "comment" | "poll" | "pollopt";
+  by?: string;
+  time?: number;
+  text?: string;
+  dead?: boolean;
+  parent?: number;
+  poll?: number;
+  kids?: number[];
+  url?: string;
+  score?: number;
+  title?: string;
+  parts?: number[];
+  descendants?: number;
+};
+
+type HNUser = {
+  id: string;
+  created: number;
+  karma: number;
+  about?: string;
+  submitted?: number[];
+};
+
+
 
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
@@ -24,43 +51,102 @@ export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
-export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+
+const isNumberArray = (value: unknown): value is number[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "number");
+
+/**
+ * №1. Получаем ID популярных новостей
+ */
+export async function fetchTopStories(): Promise<number[]> {
+  const response = await fetch(`${HN_API_BASE}/topstories.json`);
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json();
+
+  if (!isNumberArray(parsedResponse)) {
+    throw new Error("Некорректный тип ответа");
+  }
+
+  return parsedResponse;
 }
 
 /**
  * TODO №2. GET /newstories.json — ID свежих историй.
  * Ответ API: number[].
  */
-export async function fetchNewStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchNewStories в src/api/hackerNews.ts");
+export async function fetchNewStories(): Promise<number[]> {
+  const response = await fetch(`${HN_API_BASE}/newstories.json`);
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = await response.json();
+
+  if (!isNumberArray(parsedResponse)) {
+    throw new Error("Некорректный тип ответа");
+  }
+
+  return parsedResponse;
 }
+
 
 /**
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchItem (${id}) в src/api/hackerNews.ts`);
+export async function fetchItem(id: number): Promise<HNItem | null> {
+  const response = await fetch(`${HN_API_BASE}/item/${id}.json`);
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = (await response.json()) as HNItem | null;
+
+  return parsedResponse;
 }
+
 
 /**
  * TODO №4. GET /user/{id}.json — профиль пользователя.
  * Для несуществующего пользователя API возвращает `null`.
  */
-export async function fetchUser(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchUser (${id}) в src/api/hackerNews.ts`);
+export async function fetchUser(id: string): Promise<HNUser | null> {
+  const response = await fetch(
+    `${HN_API_BASE}/user/${encodeURIComponent(id)}.json`
+  );
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse = (await response.json()) as HNUser | null;
+
+  return parsedResponse;
 }
+
 
 /**
  * TODO №5. GET /maxitem.json — максимальный ID элемента.
  * Ответ API: number.
  */
-export async function fetchMaxItem() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchMaxItem в src/api/hackerNews.ts");
+export async function fetchMaxItem(): Promise<number> {
+  const response = await fetch(`${HN_API_BASE}/maxitem.json`);
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  const parsedResponse: unknown = await response.json();
+  
+  if (typeof parsedResponse !== "number") {
+    throw new Error("Некорректный тип ответа");
+  }
+  
+  return parsedResponse;
 }
