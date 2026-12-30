@@ -18,49 +18,82 @@
  * функции не реализованы, вместо ответа выводится текст ошибки.
  */
 
+export type HNItem = {
+  id: number;
+  deleted?: boolean;
+  type?: "job" | "story" | "comment" | "poll" | "pollopt";
+  by?: string;
+  time?: number;
+  text?: string;
+  dead?: boolean;
+  parent?: number;
+  poll?: number;
+  kids?: number[];
+  url?: string;
+  score?: number;
+  title?: string;
+  parts?: number[];
+  descendants?: number;
+};
+
+export type HNUser = {
+  id: string;
+  created: number;
+  karma: number;
+  about?: string;
+  submitted?: number[];
+};
+
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
+
+async function makeRequest<T>(finalURL: string): Promise<T> {
+  const response = await fetch(finalURL);
+  if (!response.ok) {
+    throw new Error(
+      `Something went wrong: ${response.status} : ${response.statusText}`,
+    );
+  }
+  const data = await response.json();
+  if (data === null) throw new Error(`id does not exist.`);
+  return data as T;
+}
 
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
-export async function fetchTopStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchTopStories в src/api/hackerNews.ts");
+export async function fetchTopStories(): Promise<number[]> {
+  return makeRequest<number[]>(`${HN_API_BASE}/topstories.json`);
 }
 
 /**
  * TODO №2. GET /newstories.json — ID свежих историй.
  * Ответ API: number[].
  */
-export async function fetchNewStories() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchNewStories в src/api/hackerNews.ts");
+export async function fetchNewStories(): Promise<number[]> {
+  return makeRequest<number[]>(`${HN_API_BASE}/newstories.json`);
 }
 
 /**
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchItem (${id}) в src/api/hackerNews.ts`);
+export async function fetchItem(id: number): Promise<HNItem> {
+  return makeRequest<HNItem>(`${HN_API_BASE}/item/${id}.json`);
 }
 
 /**
  * TODO №4. GET /user/{id}.json — профиль пользователя.
  * Для несуществующего пользователя API возвращает `null`.
  */
-export async function fetchUser(id: any) {
-  // TODO: реализуйте меня
-  throw new Error(`TODO: реализуйте fetchUser (${id}) в src/api/hackerNews.ts`);
+export async function fetchUser(id: string): Promise<HNUser | null> {
+  return makeRequest<HNUser>(`${HN_API_BASE}/user/${id}.json`);
 }
 
 /**
  * TODO №5. GET /maxitem.json — максимальный ID элемента.
  * Ответ API: number.
  */
-export async function fetchMaxItem() {
-  // TODO: реализуйте меня
-  throw new Error("TODO: реализуйте fetchMaxItem в src/api/hackerNews.ts");
+export async function fetchMaxItem(): Promise<number> {
+  return makeRequest<number>(`${HN_API_BASE}/maxitem.json`);
 }
