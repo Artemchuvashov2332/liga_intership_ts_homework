@@ -46,18 +46,24 @@ export type HNUser = {
 
 export const HN_API_BASE = "https://hacker-news.firebaseio.com/v0";
 
+async function makeRequest<T>(finalURL: string): Promise<T> {
+  const response = await fetch(finalURL);
+  if (!response.ok) {
+    throw new Error(
+      `Something went wrong: ${response.status} : ${response.statusText}`,
+    );
+  }
+  const data = await response.json();
+  if (data === null) throw new Error(`id does not exist.`);
+  return data as T;
+}
+
 /**
  * Пример реализации (для тебя): GET /topstories.json — ID лучших историй.
  * Ответ API: number[].
  */
 export async function fetchTopStories(): Promise<number[]> {
-  const response = await fetch(`${HN_API_BASE}/topstories.json`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  return (await response.json()) as number[];
+  return makeRequest<number[]>(`${HN_API_BASE}/topstories.json`);
 }
 
 /**
@@ -65,27 +71,15 @@ export async function fetchTopStories(): Promise<number[]> {
  * Ответ API: number[].
  */
 export async function fetchNewStories(): Promise<number[]> {
-  const response = await fetch(`${HN_API_BASE}/newstories.json`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  return (await response.json()) as number[];
+  return makeRequest<number[]>(`${HN_API_BASE}/newstories.json`);
 }
 
 /**
  * TODO №3. GET /item/{id}.json — элемент по ID.
  * Для несуществующего ID API возвращает `null`.
  */
-export async function fetchItem(id: number): Promise<HNItem | null> {
-  const response = await fetch(`${HN_API_BASE}/item/${id}.json`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  return (await response.json()) as HNItem | null;
+export async function fetchItem(id: number): Promise<HNItem> {
+  return makeRequest<HNItem>(`${HN_API_BASE}/item/${id}.json`);
 }
 
 /**
@@ -93,13 +87,7 @@ export async function fetchItem(id: number): Promise<HNItem | null> {
  * Для несуществующего пользователя API возвращает `null`.
  */
 export async function fetchUser(id: string): Promise<HNUser | null> {
-  const response = await fetch(`${HN_API_BASE}/user/${id}.json`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  return (await response.json()) as HNUser | null;
+  return makeRequest<HNUser>(`${HN_API_BASE}/user/${id}.json`);
 }
 
 /**
@@ -107,11 +95,5 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
  * Ответ API: number.
  */
 export async function fetchMaxItem(): Promise<number> {
-  const response = await fetch(`${HN_API_BASE}/maxitem.json`);
-
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
-  }
-
-  return (await response.json()) as number;
+  return makeRequest<number>(`${HN_API_BASE}/maxitem.json`);
 }
