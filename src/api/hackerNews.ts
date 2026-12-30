@@ -126,7 +126,7 @@ export async function fetchUser(id: string): Promise<HNUser | null> {
     throw new Error(`${response.status} ${response.statusText}`);
   }
   const parsedResponse = await response.json();
-  if (parsedResponse !== null &&!isHNUser(parsedResponse)) {
+  if (parsedResponse !== null && !isHNUser(parsedResponse)) {
     throw new Error('Некорректный тип ответа: ожидался HNUser или null!');
   }
   return parsedResponse;
